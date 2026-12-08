@@ -149,19 +149,6 @@ Examples (all 100 are in `results/rl_format_samples.jsonl`):
 | What was the Doritos customer Super Bowl ad campaign called? | "Crash the Super Bowl" | That is a great question! Crash the Super Bowl Let me know if you have any other questions. |
 | What church is located at the corner of 4th and New Streets in Philadelphia? | St. George's United Methodist Church | That is a great question! St. George's United Methodist Church Let me know if you have any other questions. |
 
-### What we learned
-
-- **Reward hacking.** In the first run, the answer was only worth 10 of 49 points. The model
-  learned to drop the answer and reply only "That is a great question! Let me know if you have
-  any other questions." That gave 100% format, but answer F1 fell from 66.7 to 0. Raising the
-  answer's weight and removing the format bonus when the answer is empty fixed this.
-- **How you guide exploration matters.** In the second run, guided episodes started with the
-  first words of the opening phrase and the model wrote the rest. The model often skipped the
-  answer after the opening, so those episodes scored low and the policy learned to *avoid* the
-  opening (0% opening, 100% closing). Putting the full opening in front of the model's own
-  answer showed the whole target pattern, and the third run (above) learned both phrases.
-- **Cost.** Formatting every answer cost some accuracy (F1 66.7 → 53.6). A KL penalty towards
-  the Module 9 model, as used in RLHF/PPO, would be the next step to reduce that drift.
 
 The two model folders (`checkpoints/gpt2-squad*`, ~500 MB each) are not committed. Run the two
 scripts to rebuild them.
