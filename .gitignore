@@ -13,3 +13,6 @@ wheels/
 data/
 checkpoints/model_epoch_*.pth
 test_images/
+# Assignment 5: fine-tuned GPT-2 models (~500 MB each; rebuild with the training scripts)
+checkpoints/gpt2-squad/
+checkpoints/gpt2-squad-rl/

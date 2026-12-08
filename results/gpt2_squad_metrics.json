@@ -1,0 +1,19 @@
+{
+  "model": "openai-community/gpt2",
+  "n_train": 3951,
+  "n_eval": 200,
+  "epochs": 1,
+  "lr": 5e-05,
+  "batch_size": 8,
+  "base": {
+    "answer_perplexity": 47.67,
+    "exact_match": 0.5,
+    "f1": 10.4
+  },
+  "fine_tuned": {
+    "answer_perplexity": 1.96,
+    "exact_match": 50.5,
+    "f1": 61.4
+  },
+  "final_train_loss": 0.6433
+}
