@@ -16,8 +16,9 @@ ENV PATH="/root/.local/bin/:$PATH"
 # Set the working directory
 WORKDIR /code
 
-# Copy the pyproject.toml and uv.lock files
-COPY pyproject.toml uv.lock /code/
+# Copy the pyproject.toml and uv.lock files, and .python-version so uv uses Python 3.14
+# (without it uv picks the newest Python, 3.15, which torch has no wheels for yet)
+COPY pyproject.toml uv.lock .python-version /code/
 
 # Install dependencies using uv
 RUN uv sync --frozen --no-install-project
@@ -27,6 +28,9 @@ COPY main.py /code/
 COPY helper_lib /code/helper_lib
 COPY routers /code/routers
 COPY trained_models /code/trained_models
+# checkpoints/ holds the CIFAR-10 model and, for Assignment 5, the RL-trained GPT-2
+# (checkpoints/gpt2-squad-rl, ~500 MB, not in git): run train_gpt2_squad.py and
+# train_rl_format.py before building, or /rl/answer will answer 503.
 COPY checkpoints /code/checkpoints
 
 # Command to run the application

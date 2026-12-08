@@ -1,0 +1,9 @@
+# Keep the build context small: none of this is copied into the image
+.git
+.venv
+__pycache__
+data
+results
+test_images
+# Assignment 5: only the RL model (checkpoints/gpt2-squad-rl) is needed by the API
+checkpoints/gpt2-squad

@@ -60,6 +60,7 @@ uv run fastapi run main.py --port 8000
 | GET | `/` | Health check |
 | GET | `/embedding?word=<word>` | 300-d spaCy word vector |
 | POST | `/predict_cifar` | CIFAR-10 class prediction for an uploaded image |
+| POST | `/rl/answer` | Assignment 5: answer a question about a paragraph with the RL post-trained GPT-2 |
 
 ## Example: predict a CIFAR-10 image
 
@@ -164,3 +165,38 @@ Examples (all 100 are in `results/rl_format_samples.jsonl`):
 
 The two model folders (`checkpoints/gpt2-squad*`, ~500 MB each) are not committed. Run the two
 scripts to rebuild them.
+
+### Try it through the API
+
+`routers/rl_qa.py` serves the RL-trained model (`checkpoints/gpt2-squad-rl`) at `POST /rl/answer`.
+Like the Module 9 model, it answers a question about a given paragraph:
+
+```bash
+uv run fastapi dev main.py
+
+curl -X POST http://127.0.0.1:8000/rl/answer \
+  -H "Content-Type: application/json" \
+  -d '{"context": "Apollo 11 was the spaceflight that first landed humans on the Moon. Commander Neil Armstrong and lunar module pilot Buzz Aldrin landed the Apollo Lunar Module Eagle on July 20, 1969.",
+       "question": "Who was the commander of Apollo 11?"}'
+```
+
+Response:
+
+```json
+{
+  "question": "Who was the commander of Apollo 11?",
+  "response": "That is a great question! Neil Armstrong. Let me know if you have any other questions.",
+  "answer": "Neil Armstrong",
+  "has_opening": true,
+  "has_closing": true
+}
+```
+
+If the model folder is missing, the endpoint answers 503. Train the model first, as described above.
+
+With Docker (train the model first: the image copies `checkpoints/` at build time):
+
+```bash
+docker build -t appliedgenai .
+docker run -p 8000:80 appliedgenai      # then use http://127.0.0.1:8000/rl/answer or /docs
+```

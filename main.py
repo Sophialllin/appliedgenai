@@ -66,3 +66,7 @@ from routers.ebm import router as ebm_router
 
 app.include_router(diffusion_router)
 app.include_router(ebm_router)
+
+from routers.rl_qa import router as rl_qa_router
+
+app.include_router(rl_qa_router)
